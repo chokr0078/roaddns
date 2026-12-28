@@ -19,6 +19,7 @@ fn main() {
     println!("cargo:rerun-if-changed=res");
     let v = std::env::var("CARGO_PKG_VERSION").unwrap();
     let n = v.replace('.', ",");
+    // 만든 사람 이름(CompanyName·LegalCopyright)은 백신이 정체 모를 파일로 잘못 경고하는 일을 줄이려고 적었다. 회사는 없고 개인 이름이다.
     let text = format!(
         r#"#pragma code_page(65001)
 1 ICON "on.ico"
@@ -31,6 +32,8 @@ BEGIN
   BLOCK "StringFileInfo" BEGIN BLOCK "041204b0" BEGIN
     VALUE "FileDescription", "열리길"
     VALUE "ProductName", "열리길"
+    VALUE "CompanyName", "Cho Kyoung Rae"
+    VALUE "LegalCopyright", "Copyright (c) 2026 Cho Kyoung Rae"
     VALUE "FileVersion", "{v}"
     VALUE "ProductVersion", "{v}"
     VALUE "OriginalFilename", "RoadDNS.exe"
