@@ -8,6 +8,8 @@
 - 접속을 시작할 때의 패킷만 골라 처리하므로 내려받기나 영상은 이 프로그램을 거치지 않습니다.
 - 윈도의 DNS 설정을 바꾸지 않습니다. 프로그램이 갑자기 꺼져도 곧바로 평소처럼 접속됩니다.
 
+쓰다가 마음에 드시면 [깃허브 저장소](https://github.com/chokr0078/roaddns)에서 스타(Star)를 눌러 주세요.
+
 ## 쓰는 법
 
 압축을 푼 폴더에서 `RoadDNS.exe` 를 실행하고 가운데 단추를 누르면 켜집니다. 네트워크 드라이버를 쓰므로 윈도가 관리자 권한을 묻습니다. 폴더 안의 파일은 함께 두어야 합니다.
@@ -83,3 +85,5 @@ python -X utf8 tools/make_dist.py
 ---
 
 **RoadDNS** is a small Windows 10/11 (x64) tool that makes it harder for the network in between to see which sites you visit. It splits the site name (SNI) in the first HTTPS packet and sends DNS lookups over HTTPS (Cloudflare, Google, Quad9 or AdGuard). Use it for all sites or only the ones you list, with exceptions. Only connection-opening packets pass through the program, so downloads run at full speed. Your Windows DNS settings are never changed: if the program stops for any reason, connections simply go back to normal. No ads, no bundled software, no usage data. It checks GitHub for a new version once a day (you can turn this off) and updates only when you press Update; every update is signature-checked. It is not a VPN. Switch between Korean and English at the bottom right. MIT licensed; bundles [WinDivert](https://github.com/basil00/WinDivert) 2.2.2 (LGPLv3/GPLv2) unmodified.
+
+If you like it, please give [the GitHub repository](https://github.com/chokr0078/roaddns) a star.
