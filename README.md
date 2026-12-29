@@ -48,15 +48,16 @@
 
 0.1.0 판의 파일을 여러 백신으로 검사하는 [VirusTotal](https://www.virustotal.com)에 올린 결과입니다(2026년 12월 29일 확인).
 
-`RoadDNS.exe`는 백신 67곳 가운데 **65곳이 정상으로 판단했고, SecureAge, Trapmine 두 곳만 경고했습니다.**
+`RoadDNS.exe`는 백신 70곳 가운데 **67곳이 정상으로 판단했고, Microsoft, SecureAge, Trapmine 세 곳만 경고했습니다.**
 
-`WinDivert64.sys`는 백신 70곳 가운데 **67곳이 정상으로 판단했고, Kaspersky, Elastic, Arctic Wolf 세 곳만 경고했습니다.**
+`WinDivert64.sys`는 백신 67곳 가운데 **64곳이 정상으로 판단했고, Kaspersky, Elastic, Arctic Wolf 세 곳만 경고했습니다.**
 
 나머지 파일은 검사한 백신이 모두 정상으로 판단했습니다.
 
 **이런 경고는 잘못된 것(오탐)입니다.** 바이러스나 정보를 빼내는 기능은 없습니다.
 
-- **Trapmine**의 경고 이름은 `Suspicious.low.ml.score`입니다. `ml`은 기계 학습(machine learning)을 뜻합니다. 파일의 특징만 보고 짐작한 결과라는 표시입니다.
+- **Microsoft**의 경고 이름은 `Trojan:Win32/Wacatac.B!ml`, **Trapmine**의 경고 이름은 `Suspicious.low.ml.score`입니다. `ml`은 기계 학습(machine learning)을 뜻합니다. 파일의 특징만 보고 짐작한 결과라는 표시입니다.
+- 윈도 11에 든 Microsoft Defender로 직접 검사했을 때는 걸리지 않았습니다. 그래도 컴퓨터에 따라 윈도가 받는 것을 막을 수 있습니다.
 - **SecureAge**는 `Malicious`라고만 적고 이유를 밝히지 않았습니다.
 - **Arctic Wolf**는 `Unsafe`라고만 적고 이유를 밝히지 않았습니다.
 - `WinDivert64.sys`는 네트워크를 다루는 공개 부품입니다. 악성 프로그램도 쓴 적이 있어 위험한 도구로 분류하는 백신이 있습니다. **Kaspersky**의 경고 이름은 `Not-a-virus`(바이러스 아님)로 시작하고, **Elastic**은 `Windows.Rootkit.WinDivert`라고 부품 이름을 적었습니다. [공식 배포본 2.2.2](https://github.com/basil00/WinDivert/releases/tag/v2.2.2)를 고치지 않고 그대로 넣었습니다.
@@ -64,7 +65,7 @@
 - 소스 코드를 모두 공개하니 무엇을 하는 프로그램인지 누구나 확인할 수 있습니다.
 - 이 저장소의 Releases 와 연장통에서 받은 파일에만 해당하는 말입니다. 다른 곳에서 받았다면 지우고 다시 받으세요. 백신은 끄지 마세요.
 
-**Antivirus warnings** — Results for version 0.1.0 on [VirusTotal](https://www.virustotal.com), checked on December 29, 2026. `RoadDNS.exe`: **65 of 67 engines found nothing. Only SecureAge and Trapmine gave a warning.** `WinDivert64.sys`: **67 of 70 engines found nothing. Only Kaspersky, Elastic and Arctic Wolf gave a warning.** No engine gave a warning about the other files. **Such a warning is a false alarm.** The program contains no virus and nothing that steals your information. **Trapmine** reported `Suspicious.low.ml.score`. The `ml` stands for machine learning. It means the result is a guess based on what the file looks like. **SecureAge** reported only `Malicious` and gave no reason. **Arctic Wolf** reported only `Unsafe` and gave no reason. `WinDivert64.sys` is a public component that works with the network. Some malware has also used it, so some engines list it as a risky tool. The name from **Kaspersky** begins with `Not-a-virus`, and **Elastic** reported `Windows.Rootkit.WinDivert`, which includes the name of the component. It is the unchanged [official 2.2.2 release](https://github.com/basil00/WinDivert/releases/tag/v2.2.2). It is a new program by one person, so few people have downloaded it, and it has no paid digital signature to prove who made it. Engines that rely on guesses often suspect such files. All of the source code is public, so anyone can check what the program does. This applies only to files from this repository's Releases page or the Yeonjangtong site. Please keep your antivirus on.
+**Antivirus warnings** — Results for version 0.1.0 on [VirusTotal](https://www.virustotal.com), checked on December 29, 2026. `RoadDNS.exe`: **67 of 70 engines found nothing. Only Microsoft, SecureAge and Trapmine gave a warning.** `WinDivert64.sys`: **64 of 67 engines found nothing. Only Kaspersky, Elastic and Arctic Wolf gave a warning.** No engine gave a warning about the other files. **Such a warning is a false alarm.** The program contains no virus and nothing that steals your information. **Microsoft** reported `Trojan:Win32/Wacatac.B!ml` and **Trapmine** reported `Suspicious.low.ml.score`. The `ml` stands for machine learning. It means the result is a guess based on what the file looks like. Microsoft Defender in Windows 11 found nothing when I scanned the file with it. Even so, Windows may block the download on some computers. **SecureAge** reported only `Malicious` and gave no reason. **Arctic Wolf** reported only `Unsafe` and gave no reason. `WinDivert64.sys` is a public component that works with the network. Some malware has also used it, so some engines list it as a risky tool. The name from **Kaspersky** begins with `Not-a-virus`, and **Elastic** reported `Windows.Rootkit.WinDivert`, which includes the name of the component. It is the unchanged [official 2.2.2 release](https://github.com/basil00/WinDivert/releases/tag/v2.2.2). It is a new program by one person, so few people have downloaded it, and it has no paid digital signature to prove who made it. Engines that rely on guesses often suspect such files. All of the source code is public, so anyone can check what the program does. This applies only to files from this repository's Releases page or the Yeonjangtong site. Please keep your antivirus on.
 
 ## 직접 만들기
 
