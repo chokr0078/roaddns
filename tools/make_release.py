@@ -2,14 +2,14 @@
     python -X utf8 tools/make_release.py
 
 여기 있는 파일을 모두 태그 v<버전> 의 릴리스에 올리면 쓰는 사람의 프로그램이 새 판을 알아본다.
-서명 열쇠는 저장소 밖 `글/openroad-key/sign.pem` 이다. 잃어버리면 이미 나간 프로그램은 저절로 업데이트되지 않는다.
+서명 열쇠는 저장소에 넣지 않는다. 있는 곳은 `git config sign.key <경로>` 로 이 컴퓨터에만 적어 둔다. 잃어버리면 이미 나간 프로그램은 저절로 업데이트되지 않는다.
 """
-import hashlib, pathlib, re, sys, zipfile
+import hashlib, pathlib, re, subprocess, sys, zipfile
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature
 R = pathlib.Path(__file__).resolve().parent.parent
-KEY = R.parent / 'openroad-key/sign.pem'
+KEY = pathlib.Path(subprocess.run(['git', 'config', 'sign.key'], cwd=R, capture_output=True, encoding='utf8').stdout.strip() or 'sign.pem')
 NAMES = ['RoadDNS.exe', 'WinDivert.dll', 'WinDivert64.sys', 'LICENSE.txt', 'THIRD-PARTY.txt', 'WinDivert-LICENSE.txt', 'README.txt']
 
 

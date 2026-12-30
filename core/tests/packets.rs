@@ -9,7 +9,7 @@ use common::*;
 
 #[test]
 fn hello_names() {
-    for (host, pad) in [("www.example.com", 0), ("a.kr", 0), ("very-long-name.smartstore.naver.com", 1700)] {
+    for (host, pad) in [("www.example.com", 0), ("a.kr", 0), ("very-long-name.shop.example.com", 1700)] {
         for first in [true, false] {
             let h = client_hello(Some(host), pad, first);
             let Hello::Name(n, at) = hello::read(&h) else { panic!("{host}") };
@@ -211,10 +211,10 @@ fn dns_fits() {
 
 #[test]
 fn site_lists() {
-    let l = rules::List::parse("\u{feff}naver.com\r\n# 설명\r\nhttps://www.hometax.go.kr/path?x=1  *.munpia.com\r\nnaver.com\r\n한글.한국\r\nlocalhost\r\n1.2.3.4\r\nbad..name\r\n");
-    assert_eq!(l.text(), "naver.com\r\nwww.hometax.go.kr\r\nmunpia.com\r\nxn--bj0bj06e.xn--3e0b707e\r\n");
-    assert!(l.has("naver.com") && l.has("a.b.naver.com") && l.has("www.munpia.com."));
-    assert!(!l.has("notnaver.com") && !l.has("hometax.go.kr") && !l.has("com"));
+    let l = rules::List::parse("\u{feff}naver.com\r\n# 설명\r\nhttps://www.example.org/path?x=1  *.example.net\r\nnaver.com\r\n한글.한국\r\nlocalhost\r\n1.2.3.4\r\nbad..name\r\n");
+    assert_eq!(l.text(), "naver.com\r\nwww.example.org\r\nexample.net\r\nxn--bj0bj06e.xn--3e0b707e\r\n");
+    assert!(l.has("naver.com") && l.has("a.b.naver.com") && l.has("www.example.net."));
+    assert!(!l.has("notnaver.com") && !l.has("example.org") && !l.has("com"));
     let mut r = rules::Rules { only: false, sites: rules::List::parse("a.com"), except: rules::List::parse("x.a.com") };
     assert!(r.applies("b.com") && r.applies("a.com") && !r.applies("y.x.a.com"));
     r.only = true;

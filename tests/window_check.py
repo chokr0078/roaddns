@@ -10,7 +10,7 @@ OUT = pathlib.Path(sys.argv[1]).resolve(); OUT.mkdir(parents=True, exist_ok=True
 assert not any(OUT.iterdir()), '빈 폴더를 주세요'
 DATA = OUT / 'data'; DATA.mkdir()
 EXE = OUT / 'app/RoadDNS.exe'; EXE.parent.mkdir(); shutil.copy(ROOT / 'target/release/dnsapp.exe', EXE)      # 업데이트가 바꿔도 되는 사본
-SECRET = 'naver.com\r\nhometax.go.kr\r\nsmartstore.naver.com\r\n'; (DATA / 'WhiteList.txt').write_bytes(SECRET.encode())
+SECRET = 'naver.com\r\nexample.org\r\nshop.example.com\r\n'; (DATA / 'WhiteList.txt').write_bytes(SECRET.encode())
 ENV = {**os.environ, 'DNSAPP_TEST': str(DATA)}
 u, g, k = ctypes.windll.user32, ctypes.windll.gdi32, ctypes.windll.kernel32
 u.SetProcessDpiAwarenessContext(ctypes.c_void_p(-4))
@@ -118,10 +118,10 @@ pick(220); ok('모든 사이트로', not u.GetDlgItem(main(), 104) and conf()['o
 
 click(main(), 105); d = until(dialog); ok('가져온 것이 보임', rows(d) == SECRET.split())
 for i in (0, 2): u.SendMessageW(u.GetDlgItem(d, 404), 0x185, 1, i)
-shot(d, '5_예외.png'); key(d, 404, 0x2E); ok('Delete 로 여럿 빼기', rows(d) == ['hometax.go.kr'], rows(d))
+shot(d, '5_예외.png'); key(d, 404, 0x2E); ok('Delete 로 여럿 빼기', rows(d) == ['example.org'], rows(d))
 click(d, 2); ok('취소하면 그대로', '3곳' in label(105), label(105))
 click(main(), 105); d = until(dialog); u.SendMessageW(u.GetDlgItem(d, 404), 0x185, 1, 0); click(d, 403); put(d, 400, 'my.kr'); click(d, 402)
-click(d, 401); n = other(d); ok('다시 가져오기', n and rows(d) == ['hometax.go.kr', 'smartstore.naver.com', 'my.kr', 'naver.com'], rows(d)); shot(n, '6_가져옴.png'); click(n, 1); click(d, 1)
+click(d, 401); n = other(d); ok('다시 가져오기', n and rows(d) == ['example.org', 'shop.example.com', 'my.kr', 'naver.com'], rows(d)); shot(n, '6_가져옴.png'); click(n, 1); click(d, 1)
 ok('저장됨', until(lambda: '4곳' in label(105)), label(105)); ok('시크릿DNS 파일은 그대로', (DATA / 'WhiteList.txt').read_bytes() == SECRET.encode())
 
 click(main(), 109); d = until(dialog); ok('정보 창', d); shot(d, '10_정보.png')
